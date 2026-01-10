@@ -25,8 +25,10 @@ def argparse():
 if __name__ == "__main__":
     argparse()
     url = sys.argv[-1]
-    broadcast_message(f"""
+    msg = f"""
 監視開始: {url}
 チェック間隔: {CHECK_INTERVAL_SEC}秒
-""")
+"""
+    broadcast_message(msg)
+    print(msg)
     loop(url, CHECK_INTERVAL_SEC)

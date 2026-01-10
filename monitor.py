@@ -51,8 +51,9 @@ def loop(url: str, interval: int):
 
             if is_available != previous_status:
                 if is_available:
-                    broadcast_message(f"在庫あり！カート追加可能です\n{url}")
-                    print(f"在庫あり！カート追加可能です\n{url}")
+                    msg = f"在庫あり！カート追加可能です\n{url}"
+                    broadcast_message(msg)
+                    print(msg)
                 else:
                     print(f"販売休止中: \n{url}")
             else:
