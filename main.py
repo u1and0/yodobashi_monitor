@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 import sys
 import os
+from line import broadcast_message
 from monitor import loop
 
 VERSION = "v0.1.0"
-CHECK_INTERVAL_SEC = 60
-README = "README.md"
+CHECK_INTERVAL_SEC = 10
+# 実行パスではなく、このファイルがあるディレクトリと同ディレクトリのREADMEを指定したい
+current_file_path = os.path.abspath(__file__)
+current_dir = os.path.dirname(current_file_path)
+README = os.path.join(current_dir, "README.md")
 
-if __name__ == "__main__":
+
+def argparse():
     if "-v" in sys.argv or "--version" in sys.argv:
         print("yodobashi_monitor", VERSION)
         exit(0)
@@ -16,4 +21,12 @@ if __name__ == "__main__":
             print(f.read())
             exit(0)
 
-    loop(sys.argv[-1], CHECK_INTERVAL_SEC)
+
+if __name__ == "__main__":
+    argparse()
+    url = sys.argv[-1]
+    broadcast_message(f"""
+監視開始: {url}
+チェック間隔: {CHECK_INTERVAL_SEC}秒
+""")
+    loop(url, CHECK_INTERVAL_SEC)

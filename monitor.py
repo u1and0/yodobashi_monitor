@@ -43,9 +43,6 @@ def check_availability(url: str) -> bool:
 
 def loop(url: str, interval: int):
     """定期監視ループ"""
-    print(f"監視開始: {url}")
-    print(f"チェック間隔: {interval}秒")
-
     previous_status = None
 
     while True:
@@ -57,7 +54,6 @@ def loop(url: str, interval: int):
                     broadcast_message(f"在庫あり！カート追加可能です\n{url}")
                     print(f"在庫あり！カート追加可能です\n{url}")
                 else:
-                    broadcast_message(f"販売休止中: \n{url}")
                     print(f"販売休止中: \n{url}")
             else:
                 status_text = "在庫あり" if is_available else "販売休止中"
